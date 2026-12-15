@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-heading"><p class="eyebrow">STUDENT WORKSPACE</p><h1>Raise a service request</h1><p>Submit a room issue and follow its progress from the same page.</p></div>
+<div class="split">
+<section class="panel"><h2>New request</h2>
+<form method="post">
+<label>Student<select name="student_id" required>{% for s in students %}<option value="{{ s.student_id }}">{{ "%02d"|format(s.student_id) }} · {{ s.name }} · Room {{ s.room_no }}</option>{% endfor %}</select></label>
+<label>Request category<select name="category" id="category" required onchange="updateTypes()"><option>Plumbing</option><option>Electrician</option><option>Room Service</option><option>Other</option></select></label>
+<label>Problem type<select name="subcategory" id="subcategory" required></select></label>
+<label>Describe the problem<textarea name="description" rows="4" placeholder="Example: The tap in my room is leaking..." required></textarea></label>
+<button class="btn primary" type="submit">Submit request</button>
+</form></section>
+<section class="panel soft"><p class="eyebrow">REQUEST CATEGORIES</p><h2>What can be reported?</h2>
+<div class="category-list"><div><b>Plumbing</b><span>Tap · Shower</span></div><div><b>Electrician</b><span>Light · Fan</span></div><div><b>Room Service</b><span>Cleaning</span></div><div><b>Other</b><span>Carpenter · Laundry · Painter</span></div></div>
+<p class="hint">Your request is stored in the database with a unique request number and timestamp.</p></section>
+</div>
+<section class="panel table-panel"><div class="section-head"><div><p class="eyebrow">REQUEST HISTORY</p><h2>Previous requests</h2></div><span class="count">{{ history|length }} records</span></div>
+<div class="table-wrap"><table><thead><tr><th>Request</th><th>Student</th><th>Category</th><th>Problem</th><th>Technician</th><th>Status</th><th>Created</th></tr></thead><tbody>
+{% for r in history %}<tr><td>#{{ r.request_id }}</td><td>{{ r.student_name }}</td><td>{{ r.category }}</td><td>{{ r.subcategory }}<small>{{ r.description }}</small></td><td>{{ r.technician_name or "Not assigned" }}</td><td><span class="status {{ r.status|lower|replace(' ','-') }}">{{ r.status }}</span></td><td>{{ r.created_at }}</td></tr>{% else %}<tr><td colspan="7" class="empty">No requests have been raised yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<script>
+const choices={"Plumbing":["Tap","Shower"],"Electrician":["Light","Fan"],"Room Service":["Cleaning"],"Other":["Carpenter","Laundry","Painter"]};
+function updateTypes(){const c=document.getElementById("category").value;document.getElementById("subcategory").innerHTML=choices[c].map(x=>`<option>${x}</option>`).join("");}updateTypes();
+</script>
+{% endblock %}

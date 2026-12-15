@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero">
+ <div><p class="eyebrow">HOSTEL OPERATIONS · LIVE SERVICE DESK</p><h1>Every room request,<br><em>one organised place.</em></h1>
+ <p class="lead">Students can raise maintenance requests, administrators can match skills, and technicians can update progress.</p>
+ <div class="actions"><a class="btn primary" href="{{ url_for('student') }}">Raise a request</a><a class="btn secondary" href="{{ url_for('admin') }}">Open admin dashboard</a></div></div>
+ <div class="hero-note"><span class="pulse"></span> Local demo environment <strong>Ready to use</strong><small>SQLite database · Concurrent request support</small></div>
+</section>
+<section class="stats">
+ <div class="stat"><span>Registered students</span><strong>{{ students }}</strong><small>Preloaded student records</small></div>
+ <div class="stat"><span>Technicians</span><strong>{{ technicians }}</strong><small>Across service skills</small></div>
+ <div class="stat"><span>Total requests</span><strong>{{ requests_count }}</strong><small>All-time request history</small></div>
+ <div class="stat"><span>Pending requests</span><strong>{{ pending }}</strong><small>Waiting for completion</small></div>
+</section>
+<section class="section-head"><div><p class="eyebrow">WORKFLOW</p><h2>Three simple workspaces</h2></div></section>
+<div class="cards three">
+ <a class="panel link-panel" href="{{ url_for('student') }}"><span class="number">01</span><h3>Student</h3><p>Choose your student record, report an issue and view previous requests.</p><b>Open student portal →</b></a>
+ <a class="panel link-panel" href="{{ url_for('admin') }}"><span class="number">02</span><h3>Administrator</h3><p>View all 50 students, room and roommate details, requests and technician assignments.</p><b>Open admin dashboard →</b></a>
+ <a class="panel link-panel" href="{{ url_for('technician') }}"><span class="number">03</span><h3>Technician</h3><p>View assigned jobs and change their status to Pending, In Process or Completed.</p><b>Open technician view →</b></a>
+</div>
+{% endblock %}

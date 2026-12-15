@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-heading"><p class="eyebrow">SYSTEM DESIGN</p><h1>Four engines working together</h1><p>The implementation follows the engine structure used in the project plan.</p></div>
+<div class="engine-list">
+<div class="panel"><span class="number">ENGINE 01</span><h2>Service Request Management Engine</h2><p>Validates the student, category and problem details, then stores each request with a unique ID and timestamp.</p><b>Method:</b> Input validation + database insertion.</div>
+<div class="panel"><span class="number">ENGINE 02</span><h2>Resource Availability and Skill Matching Engine</h2><p>Finds technicians whose skill matches the request and chooses the technician with the fewest active jobs.</p><b>Algorithm:</b> Greedy least-loaded skill matching.</div>
+<div class="panel"><span class="number">ENGINE 03</span><h2>Concurrent Processing and Synchronization Engine</h2><p>Allows multiple requests to be submitted in parallel. SQLite WAL mode, separate database connections and BEGIN IMMEDIATE transactions protect writes.</p><b>Technique:</b> ThreadPoolExecutor + transaction locking.</div>
+<div class="panel"><span class="number">ENGINE 04</span><h2>Service Status and Monitoring Engine</h2><p>Maintains request history and status changes so students and administrators can track progress.</p><b>Statuses:</b> Pending · In Process · Completed.</div>
+</div>
+{% endblock %}
