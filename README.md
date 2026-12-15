@@ -33,13 +33,13 @@ The project is organized around four engine components:
 
 ## 5. Project Development Stages
 
-### Gate 0 – Problem Discovery
+### Gate 1 – Problem Discovery
 Includes initial project exploration, problem identification, background study, and proposed solution.
 
-### Gate 1 – Requirements and Design
+### S1 Functional Requirements – Requirements and Design
 Includes project requirements, system design, architecture, and related planning documents.
 
-### Sprint 1 (S1) – Initial Implementation
+### Sprint 1  – Initial Implementation
 Includes Sprint 1 implementation, source code, supporting documentation, and related deliverables.
 
 ## 6. Technology Stack
